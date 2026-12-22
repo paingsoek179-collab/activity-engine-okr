@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>活动引擎项目总结 · OKR 考核 20261222</title>
+<style>
+:root{
+  --ink:#1d2129; --ink2:#4e5969; --sub:#6b7785; --mute:#86909c;
+  --line:#e5e6eb; --fill:#f7f8fa; --bg:#f2f3f5; --card:#fff;
+  --blue:#1677ff; --blue-bg:#e8f3ff; --blue-d:#0958d9;
+  --ok:#237804; --ok-bg:#f6ffed; --ok-b:#b7eb8f;
+  --warn:#ad6800; --warn-bg:#fff7e6; --warn-b:#ffd591;
+  --bad:#cf1322; --bad-bg:#fff1f0;
+  --navy:#0b1f3a;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--font);font-size:14px;line-height:1.7;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.top b{font-size:15px}
+.top span{color:var(--sub);font-size:12px}
+.top .sp{flex:1}
+.top .pill{height:24px;padding:0 10px;border-radius:12px;background:var(--blue-bg);color:var(--blue-d);font-size:12px;line-height:24px}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;padding:20px 20px 64px}
+nav{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px);overflow:auto;padding:14px 8px;background:#fff;border:1px solid var(--line);border-radius:10px}
+nav b{display:block;padding:8px 12px 4px;font-size:12px;color:var(--mute);font-weight:500}
+nav a{display:block;padding:6px 12px;border-radius:6px;color:var(--ink2);font-size:13px;line-height:20px}
+nav a:hover{background:var(--fill);color:var(--blue);text-decoration:none}
+nav a.sub{padding-left:24px;color:var(--sub);font-size:12px}
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#0b1f3a 0%,#163a66 58%,#1d4f8c 100%);color:#fff;border-radius:14px;padding:28px 32px 24px;margin-bottom:16px}
+.hero .kicker{margin:0 0 8px;color:#9ec1ff;font-size:12px;letter-spacing:.08em}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.3;font-weight:700}
+.hero .lead{margin:0;color:#d6e4ff;font-size:15px;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:#c5d7f5;font-size:12px}
+.scoreboard{display:grid;grid-template-columns:180px 1fr;gap:16px;margin-top:20px}
+.score-main{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;text-align:center}
+.score-main em{display:block;font-style:normal;font-size:48px;line-height:1;font-weight:750;letter-spacing:-.03em}
+.score-main span{display:block;margin-top:6px;color:#c5d7f5;font-size:12px}
+.score-main b{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:999px;background:#f6ffed;color:#237804;font-size:12px}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px}
+.sg small{display:block;color:#9ec1ff;font-size:11px}
+.sg strong{display:block;margin:4px 0 2px;font-size:22px;font-weight:700}
+.sg span{color:#d6e4ff;font-size:12px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 14px}
+h2{margin:28px 0 12px;font-size:20px;line-height:28px;font-weight:650}
+h3{margin:18px 0 8px;font-size:16px;line-height:24px;font-weight:650}
+h4{margin:14px 0 6px;font-size:14px;font-weight:650}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+.muted{color:var(--sub)}
+.note{margin:10px 0;padding:10px 14px;border:1px solid #d6e6ff;border-radius:8px;background:#f2f8ff;color:var(--ink2);font-size:13px}
+.note.warn{border-color:var(--warn-b);background:var(--warn-bg);color:#7a4a05}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.kpi{background:var(--fill);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;letter-spacing:-.02em}
+.kpi span{color:var(--sub);font-size:12px}
+table{width:100%;margin:10px 0 14px;border-collapse:collapse;font-size:13px;line-height:1.6;background:#fff}
+th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--fill);color:var(--ink2);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;height:20px;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px;font-weight:500;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.blue{background:var(--blue-bg);color:var(--blue-d)}
+.tag.gray{background:#f2f3f5;color:var(--sub)}
+.obar{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.obar .lab{width:42px;color:var(--sub);font-size:12px}
+.obar .track{flex:1;height:8px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.obar .fill{height:100%;border-radius:99px;background:var(--blue)}
+.obar .fill.ok{background:#52c41a}
+.obar .fill.warn{background:#faad14}
+.obar .val{width:48px;text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.ohead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:8px}
+.ohead h3{margin:0}
+.oscore{text-align:right;flex:0 0 auto}
+.oscore em{display:block;font-style:normal;font-size:28px;font-weight:750;line-height:1}
+.oscore span{color:var(--sub);font-size:12px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0}
+.flow .box{flex:1 1 140px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--fill);font-size:12px;color:var(--sub)}
+.flow .box b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.flow .arr{flex:0 0 18px;display:grid;place-items:center;color:var(--mute)}
+.tl{margin:8px 0 0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:108px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--blue-d);font-weight:650;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--fill);border-radius:8px;padding:12px 14px}
+.mini b{display:block;margin-bottom:4px}
+footer{margin-top:24px;color:var(--mute);font-size:12px}
+@media (max-width:980px){
+  .wrap{grid-template-columns:1fr;padding:12px}
+  nav{display:none}
+  .scoreboard,.score-grid,.kpis,.grid2{grid-template-columns:1fr 1fr}
+  .hero{padding:20px}
+  .hero h1{font-size:22px}
+}
+@media (max-width:640px){
+  .scoreboard,.score-grid,.kpis,.grid2{grid-template-columns:1fr}
+  .tl li{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .top,nav{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .hero,.card{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">OKR</div>
+  <b>活动引擎项目总结</b>
+  <span>OKR 考核稿 · 2026-12-22</span>
+  <div class="sp"></div>
+  <div class="pill">产品方案阶段</div>
+</header>
+<div class="wrap">
+<nav aria-label="目录">
+  <b>结论</b>
+  <a href="#s0">考核结论</a>
+  <a href="#s1">考核说明</a>
+  <a href="#s2">项目概况</a>
+  <b>OKR 考核</b>
+  <a href="#s3">OKR 总表</a>
+  <a class="sub" href="#o1">O1 中台能力沉淀</a>
+  <a class="sub" href="#o2">O2 模板版本闭环</a>
+  <a class="sub" href="#o3">O3 站点运营闭环</a>
+  <a class="sub" href="#o4">O4 可交付研发</a>
+  <b>过程与证据</b>
+  <a href="#s4">阶段演进</a>
+  <a href="#s5">关键成果</a>
+  <a href="#s6">差距与风险</a>
+  <a href="#s7">下周期建议 OKR</a>
+  <a href="#s8">自评结论</a>
+  <a href="#s10">自我评价</a>
+  <a href="#s9">口径与待确认</a>
+</nav>
+<main>
+  <section class="hero" id="s0">
+    <p class="kicker">巨量引擎活动中台 · 活动引擎重构</p>
+    <h1>活动引擎项目总结（OKR 考核）</h1>
+    <p class="lead">本周期把充值业务的活动能力收成「规则因子 → 活动模板 → 站点活动」一条链路：技术登记因子，中台运营用画布搭模板，站点运营只改参数建活动。产品方案阶段的主目标已经达到，综合自评 85 分，评级为符合预期。交给研发前，还要把需求文档和最新原型对齐，并补上 App 管理的下发页面。</p>
+    <div class="hero-meta">
+      <span>考核周期：2026-11-04 至 2026-12-22</span>
+      <span>考核对象：活动引擎产品方案</span>
+      <span>完成标准：可点击、可评审、可交给研发</span>
+      <span>材料截止：原型 2026-12-16，文档 2026-12-07</span>
+    </div>
+    <div class="scoreboard">
+      <div class="score-main">
+        <em>85</em>
+        <span>综合自评（百分制）</span>
+        <b>符合预期</b>
+      </div>
+      <div class="score-grid">
+        <div class="sg"><small>O1 · 权重 25%</small><strong>91</strong><span>中台能力沉淀</span></div>
+        <div class="sg"><small>O2 · 权重 30%</small><strong>83</strong><span>模板版本闭环</span></div>
+        <div class="sg"><small>O3 · 权重 25%</small><strong>86</strong><span>站点运营闭环</span></div>
+        <div class="sg"><small>O4 · 权重 20%</small><strong>80</strong><span>可交付研发</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="s1">
+    <h2 style="margin-top:0">1 考核说明</h2>
+    <p>立项当天没有单独写过 OKR。本页按 2026-11-04 的立项原话，以及后续已经确认的产品目标回填 Objectives 和 Key Results，再用现有原型、需求文档和公开链接做考核证据。</p>
+    <div class="grid2">
+      <div class="mini">
+        <b>评分规则</b>
+        完成度按证据打 0–100。KR 得分等于完成度。O 得分等于下属 KR 加权。综合分等于四个 O 加权，四舍五入到整数。
+      </div>
+      <div class="mini">
+        <b>评级口径</b>
+        90 分及以上为超出预期，80–89 分为符合预期，70–79 分为基本符合，70 分以下为低于预期。本周期按产品方案阶段考核，研发上线和业务指标不计入。
+      </div>
+    </div>
+    <div class="note">立项原话的四段目标是：沉淀玩法和页面组件；中台把能力预组装成活动模板；模板下发到运营后台；运营基于模板搭建并运营活动。后续方案把「玩法」收成规则因子和画布节点，把「规则」这一层取消，只保留因子和模板两层。</div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2 style="margin-top:0">2 项目概况</h2>
+    <p>项目服务充值游戏业务。活动引擎把充值、投注、发奖、抽奖、邀请、排行、任务收成可配置能力，让站点运营不必理解流程结构，也能按模板建出一场活动。</p>
+    <div class="flow">
+      <div class="box"><b>技术</b>开发并登记规则因子</div>
+      <div class="arr">→</div>
+      <div class="box"><b>中台运营</b>搭模板、存版本、下架上架</div>
+      <div class="arr">→</div>
+      <div class="box"><b>App 管理</b>把版本下发到 App</div>
+      <div class="arr">→</div>
+      <div class="box"><b>站点运营</b>改参数建活动、审核、运营</div>
+      <div class="arr">→</div>
+      <div class="box"><b>C 端用户</b>按流程参与并领奖</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>49 天</b><span>2026-11-04 至 2026-12-22</span></div>
+      <div class="kpi"><b>35 / 75</b><span>演示模板 / 演示活动</span></div>
+      <div class="kpi"><b>276</b><span>规则因子，全部启用</span></div>
+      <div class="kpi"><b>12 篇</b><span>需求文档，docx + html</span></div>
+    </div>
+    <table>
+      <tr><th>角色</th><th>在哪里操作</th><th>本周期方案里做什么</th></tr>
+      <tr><td>技术</td><td>中台 · 规则因子库</td><td>开发因子，登记编码、类别、参数，启用后才能被流程引用。</td></tr>
+      <tr><td>中台运营</td><td>中台 · 活动模板</td><td>搭基础配置、流程、审核配置、页面，保存出版本。</td></tr>
+      <tr><td>中台运营</td><td>中台 · App 管理</td><td>把模板版本下发到 App。页面需求尚未单独成篇。</td></tr>
+      <tr><td>站点运营</td><td>站点后台</td><td>看模板库，基于模板建活动，改参数，审核奖励，放入会场。</td></tr>
+      <tr><td>C 端用户</td><td>App</td><td>进入活动，按流程参与，领取奖励。执行引擎和 C 端渲染不在本期方案实现范围。</td></tr>
+    </table>
+    <p>当前可点击原型：<a href="https://paingsoek179-collab.github.io/activity-engine-prototype/">活动引擎原型公开页</a>。本地最新稿是 <code>2026-11-30/活动引擎20261130.html</code>，2026-12-16 完成第 55 步迭代。</p>
+  </section>
+
+  <section class="card" id="s3">
+    <h2 style="margin-top:0">3 OKR 总表</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>目标 / 关键结果</th>
+          <th class="num">权重</th>
+          <th>目标值</th>
+          <th>实际完成</th>
+          <th class="num">完成度</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>O1 把活动能力沉淀成可组装的中台</b></td>
+          <td class="num">25%</td>
+          <td>因子可管、两层组装、画布能表达完整玩法</td>
+          <td>因子库、两层模型、画布节点均已落地</td>
+          <td class="num">91</td>
+          <td><span class="tag ok">超出预期</span></td>
+        </tr>
+        <tr>
+          <td>KR1.1 规则因子库成为流程选能力的唯一入口</td>
+          <td class="num">35%</td>
+          <td>列表、详情、参数、启停、引用可查</td>
+          <td>276 个启用因子，16 个业务域，引用关系可看</td>
+          <td class="num">88</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td>KR1.2 取消规则层，只保留因子和模板两层</td>
+          <td class="num">30%</td>
+          <td>模板节点直接引用因子</td>
+          <td>规则层已取消，规则数按因子引用条数计</td>
+          <td class="num">100</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td>KR1.3 画布能表达准入、等待、分流、发奖、审核、引导</td>
+          <td class="num">35%</td>
+          <td>节点、连线、检查可配出真实玩法</td>
+          <td>15 种可见节点，含复杂规则；普通出口仍可连多条线</td>
+          <td class="num">86</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td><b>O2 模板从搭建到下发形成版本闭环</b></td>
+          <td class="num">30%</td>
+          <td>一个模板定义完整玩法，版本和下发关系清楚</td>
+          <td>四部分搭建和检查已齐，App 管理页面未做</td>
+          <td class="num">83</td>
+          <td><span class="tag blue">符合预期</span></td>
+        </tr>
+        <tr>
+          <td>KR2.1 一个模板定义流程、奖励、审核和页面</td>
+          <td class="num">35%</td>
+          <td>四个页签可保存出完整模板</td>
+          <td>四页签、21 种组件、流程检查和页面检查已分开</td>
+          <td class="num">88</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td>KR2.2 版本、下发、活动引用三条关系落地</td>
+          <td class="num">40%</td>
+          <td>保存升版本，下发到 App，已建活动不跟模板变</td>
+          <td>规则已定，列表能看当前版本下发情况；下发操作页缺失</td>
+          <td class="num">72</td>
+          <td><span class="tag warn">部分达成</span></td>
+        </tr>
+        <tr>
+          <td>KR2.3 保存前检查拦住不合格模板</td>
+          <td class="num">25%</td>
+          <td>流程和页面问题一次列全并标红</td>
+          <td>流程 6 项、页面 5 项，保存强制检查</td>
+          <td class="num">92</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td><b>O3 站点运营基于模板建活动并完成日常运营</b></td>
+          <td class="num">25%</td>
+          <td>站点只改参数，能审核、追查、看数、办会场</td>
+          <td>建活动、审核、路径、会场已通；转化监控标为一期不做</td>
+          <td class="num">86</td>
+          <td><span class="tag blue">符合预期</span></td>
+        </tr>
+        <tr>
+          <td>KR3.1 站点从模板库新建活动，只改参数</td>
+          <td class="num">35%</td>
+          <td>不能增删节点，能改规则参数和奖励数值</td>
+          <td>模板库、新建活动、活动规则页已按这个边界做完</td>
+          <td class="num">90</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td>KR3.2 奖励审核、用户明细、用户路径可追查</td>
+          <td class="num">35%</td>
+          <td>每笔奖励和每次参与能看到走到哪一步</td>
+          <td>审核、明细、按真实分支展示的用户路径已落地</td>
+          <td class="num">88</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td>KR3.3 监控、激活码、会场支撑日常运营</td>
+          <td class="num">30%</td>
+          <td>一场活动能看流水和发奖，会场能预览</td>
+          <td>流水和发奖监控、激活码、专场已有；转化监控一期不做</td>
+          <td class="num">78</td>
+          <td><span class="tag warn">部分达成</span></td>
+        </tr>
+        <tr>
+          <td><b>O4 方案达到可评审、可交给研发的交付标准</b></td>
+          <td class="num">20%</td>
+          <td>原型可点，文档齐套，样例能配出真实玩法</td>
+          <td>原型和样例已齐，文档落后于 12 月 2 日后的原型</td>
+          <td class="num">80</td>
+          <td><span class="tag blue">符合预期</span></td>
+        </tr>
+        <tr>
+          <td>KR4.1 可点击原型覆盖中台和站点后台，可对外打开</td>
+          <td class="num">40%</td>
+          <td>中台和后台主流程可点，有公开链接</td>
+          <td>35 个模板、75 个活动，公开页可打开</td>
+          <td class="num">95</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+        <tr>
+          <td>KR4.2 需求文档覆盖因子、模板和站点后台</td>
+          <td class="num">40%</td>
+          <td>研发能按文档评审和拆任务</td>
+          <td>12 篇已交付；12 月 2 日后大量原型变更未回写</td>
+          <td class="num">62</td>
+          <td><span class="tag warn">部分达成</span></td>
+        </tr>
+        <tr>
+          <td>KR4.3 用真实业务样例验证方案能配出来</td>
+          <td class="num">20%</td>
+          <td>拆红包、人头费、邀请、排行等能走通配置</td>
+          <td>上述样例及系统触发、复杂规则、执行次数示例均已放入原型</td>
+          <td class="num">88</td>
+          <td><span class="tag ok">达成</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">综合分 = 91×25% + 83×30% + 86×25% + 80×20% = 85.15，取整为 85。</p>
+  </section>
+
+  <section class="card" id="o1">
+    <div class="ohead">
+      <div>
+        <h3>O1 把活动能力沉淀成可组装的中台</h3>
+        <p class="muted">对应立项第一条：把抽奖、裂变、排行、任务等活动形式收成可拼装能力。</p>
+      </div>
+      <div class="oscore"><em>91</em><span>权重 25%</span></div>
+    </div>
+    <div class="obar"><span class="lab">得分</span><div class="track"><div class="fill ok" style="width:91%"></div></div><span class="val">91</span></div>
+    <h4>KR1.1 规则因子库 · 完成度 88</h4>
+    <p>中台菜单是「活动引擎 → 活动模板 / 规则因子库」。因子按用户数据、营销动作分类，覆盖邀请/代理、充值/提现、投注、发奖、活动参与与进度、时间与上下文、风控、会员、通知、抽奖等 16 个业务域。列表能看到可配置参数，详情能看到引用中的模板。禁用后，已引用的地方不受影响，新的引用里选不到。</p>
+    <p>扣分点：当前库里用户行为类因子为 0，类别实际只用了用户数据和营销动作；因子的后端计算和执行引擎明确不在本期。</p>
+    <h4>KR1.2 两层组装 · 完成度 100</h4>
+    <p>重构前是「因子 → 规则 → 活动模板」三层。规则层只是把因子再包一层，配置链路长，同一段逻辑存两份。本周期取消规则层，资深运营在模板流程节点里直接引用因子。模板上的规则数，等于各节点引用的因子条数之和。</p>
+    <h4>KR1.3 画布流程 · 完成度 86</h4>
+    <p>流程设计改成全屏画布。判断类节点是进入、规则、复杂规则、等待、终止；营销动作是任务引导、邀请好友、邀请代理、发奖励、用户领奖、报错拦截、奖励审核；通用是播放音视频、消息通知、指定客服。排行榜已并进发奖励的一种奖励规则。发奖方式包括固定金额、随机抽奖、按概率抽奖、分档位发奖、排行榜。进入节点支持用户点击触发和系统自动触发。复杂规则按输出值分流，每个输出单独连线，并固定保留「其他」。</p>
+    <p>扣分点：普通节点的一个出口仍可连多条线，和「每个用户每次进入只走一条分支」还没有完全收紧；画布能配流程，真正按用户把流程跑完要靠后续执行引擎。</p>
+  </section>
+
+  <section class="card" id="o2">
+    <div class="ohead">
+      <div>
+        <h3>O2 模板从搭建到下发形成版本闭环</h3>
+        <p class="muted">对应立项第二条：中台把能力预组装成活动模板，再下发到运营后台。</p>
+      </div>
+      <div class="oscore"><em>83</em><span>权重 30%</span></div>
+    </div>
+    <div class="obar"><span class="lab">得分</span><div class="track"><div class="fill" style="width:83%"></div></div><span class="val">83</span></div>
+    <h4>KR2.1 完整玩法定义 · 完成度 88</h4>
+    <p>一个模板由基础配置、流程设计、审核配置、页面搭建四部分组成。页面搭建是可选的。组件库现有 21 种：基础 6、抽奖 7、签到 2、任务 2、弹窗 4。领奖按钮已并进按钮组件。活动规则和会场说明使用标准富文本。模板封面只用于中后台展示，不带到 App。</p>
+    <p>扣分点：九宫格、老虎机、会员日、大礼包、签到卡片、签到日历、任务进度这 7 个组件，目前主要是样式和标题，玩法配置还不完整。</p>
+    <h4>KR2.2 版本、下发、活动引用 · 完成度 72</h4>
+    <p>已经确认并写进总述的规则是：每次保存生成新版本；新版本要重新下发才到站点；已建活动只引用创建时的模板版本；下发后不支持撤回，停用靠下架；下发粒度是 App。原型里，模板列表一行仍是一个模板 ID，同时能看出当前版本下发到了哪些 App，以及下发记录。站点模板库按 App 展示当前版本，同一站点多个 App 版本不一致时，新建活动一次只选一个 App。</p>
+    <p>扣分点：下发操作按约定放在 App 管理，这个模块的页面和需求文档都还没有。模板模块里的下发入口是隐藏的。原型没有保存历史版本的完整内容，版本快照看到的是当前配置。</p>
+    <h4>KR2.3 保存前检查 · 完成度 92</h4>
+    <p>流程设计检查连线是否完整、方向是否正确、分支末端、节点内容、过滤条件提醒、发奖后是否有奖励审核。页面搭建单独检查组件必填、交互目标、流程节点关联。保存时两块一起查，问题一次列全，对应节点和填写框标红。发奖励节点下方必须能走到奖励审核，这是业务硬规则。</p>
+  </section>
+
+  <section class="card" id="o3">
+    <div class="ohead">
+      <div>
+        <h3>O3 站点运营基于模板建活动并完成日常运营</h3>
+        <p class="muted">对应立项第三、四条：模板下发到运营后台，运营在边界内搭建并运营。</p>
+      </div>
+      <div class="oscore"><em>86</em><span>权重 25%</span></div>
+    </div>
+    <div class="obar"><span class="lab">得分</span><div class="track"><div class="fill ok" style="width:86%"></div></div><span class="val">86</span></div>
+    <h4>KR3.1 基于模板建活动 · 完成度 90</h4>
+    <p>站点后台有活动模板库、活动列表、活动专场。运营从已下发模板新建活动，页签是基础配置、规则配置；模板搭建了页面时再出现页面预览。站点不能增删节点、不能改连线、不能换规则。能改的是活动信息、规则参数、奖励数值、等待时间和系统触发的人群包或触发时刻。活动状态只有生效中、已下架，不能暂停、不能删除。</p>
+    <h4>KR3.2 审核与追查 · 完成度 88</h4>
+    <p>奖励按审核节点直接发放、机审或人审；多条机审同时命中时，先拒绝、再通过、其余人工，人工兜底。审核列表可按 App 筛选，支持发放、拒绝、批量处理和导出。用户明细按一次参与记一条流水，发奖成功和被规则拦截都在。用户路径按活动自己的流程走，只列出这次实际经过的节点，最后一步标终止。演示数据里约有 7408 笔审核记录、7412 条参与流水。</p>
+    <h4>KR3.3 监控、激活码、会场 · 完成度 78</h4>
+    <p>活动监控有参与分布、奖励分布、流水柱状图、发奖折线图。激活码只在模板含激活码规则、并且活动打开开关时出现。活动专场可配场次、绑定活动、预览用户端效果。演示数据里有 23 个会场、7413 个激活码。</p>
+    <p>扣分点：活动转化监控已标明「一期不实现」，默认收起。监控数字是方案演示，还没有接真实统计。</p>
+  </section>
+
+  <section class="card" id="o4">
+    <div class="ohead">
+      <div>
+        <h3>O4 方案达到可评审、可交给研发的交付标准</h3>
+        <p class="muted">立项要求最终给出可点击方案。后续又补了成套需求文档，作为研发评审材料。</p>
+      </div>
+      <div class="oscore"><em>80</em><span>权重 20%</span></div>
+    </div>
+    <div class="obar"><span class="lab">得分</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="val">80</span></div>
+    <h4>KR4.1 可点击原型 · 完成度 95</h4>
+    <p>同一份 HTML 里能切换中台和站点后台。中台默认进入活动模板，站点覆盖模板库、活动列表、奖励审核、用户明细、监控、激活码和专场。原型已发布到公开链接，打开即可看最新演示数据。本地稿约 419 万字符，主流程可点。</p>
+    <h4>KR4.2 需求文档 · 完成度 62</h4>
+    <p>已交付 12 篇，每篇同时有 Word 和 HTML：</p>
+    <ul>
+      <li>规则因子需求文档 20261130</li>
+      <li>活动模板 1–5：总述、基本框架、流程设计、审核配置、页面搭建（20261201，其后有修订）</li>
+      <li>活动后台 1–5：模板库、活动列表与活动规则、奖励审核、活动数据与激活码、活动会场（20261201）</li>
+      <li>活动后台 6：用户路径（20261207）</li>
+    </ul>
+    <p>扣分点：12 月 2 日到 12 月 16 日，原型连续改了进入节点触发、复杂规则、版本下发情况、排行榜并进发奖励、用户路径等一批规则，进度记录里多次写明「要手动改 PRD」。App 管理需求文档还没有出。按当前文档直接开工，会和最新原型不一致。</p>
+    <h4>KR4.3 业务样例 · 完成度 88</h4>
+    <p>原型里能直接打开这些样例：拆红包、幸运大转盘、周周排行、月月人头费及优化版、邀请有赏、代理佣金、系统自动触发（规则 / 人群包）、每月会员红包（复杂规则 4 个输出和 10 个输出）、执行次数示例。站点侧大部分演示活动在 A1，便于按一条业务线往下点。</p>
+  </section>
+
+  <section class="card" id="s4">
+    <h2 style="margin-top:0">4 阶段演进</h2>
+    <ol class="tl">
+      <li><time>11-04</time><div>立项。目标是中台沉淀能力、组装模板、下发到运营后台、运营基于模板建活动。当天交出第一版可点击方案。</div></li>
+      <li><time>11-05 至 11-12</time><div>收成巨量引擎 saas 中台形态，补规则引擎调研和阶段性调研，流程改为画布，节点收敛到进入、规则、等待、终止和营销动作。</div></li>
+      <li><time>11-16 至 11-27</time><div>画出方案框架，连续优化配置交互，规则因子文档出第一版。明确取消规则层，只保留因子和模板两层。</div></li>
+      <li><time>11-30 至 12-01</time><div>规则因子文档定稿。活动模板五篇、站点后台五篇需求文档交付。评审确认：下发放到 App 管理、保存即升版本、已建活动不跟模板走、下发不支持撤回。</div></li>
+      <li><time>12-02 至 12-09</time><div>原型进入密集迭代：保存前检查、画布美化布局、发奖和等待节点、用户路径按分支展示、执行次数边界。用户路径单独成篇。</div></li>
+      <li><time>12-14 至 12-16</time><div>补上系统自动触发、复杂规则分流、模板当前版本下发情况、排行榜并进发奖励。原型停在第 55 步。</div></li>
+      <li><time>12-22</time><div>按 OKR 考核口径做本周期项目总结。</div></li>
+    </ol>
+  </section>
+
+  <section class="card" id="s5">
+    <h2 style="margin-top:0">5 关键成果</h2>
+    <table>
+      <tr><th>成果</th><th>内容</th><th>证据</th></tr>
+      <tr><td>产品架构</td><td>技术做因子，中台搭模板，站点改参数建活动。模板定结构，活动定参数。</td><td>总述需求文档第 1–3 节；原型中台 / 站点双端</td></tr>
+      <tr><td>能力沉淀</td><td>276 个规则因子，画布节点覆盖判断、发奖、审核、邀请、等待、分流。</td><td>规则因子库；流程设计画布</td></tr>
+      <tr><td>模板闭环</td><td>四个页签、版本记录、下发记录、保存前检查、下架上架。</td><td>活动模板列表与编辑页</td></tr>
+      <tr><td>站点运营</td><td>模板库、建活动、审核、明细、路径、监控、激活码、专场。</td><td>站点后台各菜单</td></tr>
+      <tr><td>业务样例</td><td>35 个模板、75 个活动，覆盖拆红包、人头费、邀请、排行、系统触发、复杂规则。</td><td>原型演示数据</td></tr>
+      <tr><td>评审材料</td><td>12 篇需求文档，含流程图、字段、验收要点和待确认事项。</td><td>2026-11-30、12-01、12-07 文档</td></tr>
+      <tr><td>对外演示</td><td>原型公开链接，打开即是当前演示稿。</td><td>GitHub Pages 原型页</td></tr>
+    </table>
+    <h3>本周期已经拍板的关键规则</h3>
+    <ul>
+      <li>只有「规则因子 → 活动模板」两层，模板节点直接引用因子。</li>
+      <li>模板定结构，活动定参数。站点不能增删节点、不能改连线。</li>
+      <li>每次保存生成新版本；新版本要重新下发才到站点；已建活动不跟着模板变。</li>
+      <li>下发粒度是 App；下发后不支持撤回；停用模板靠下架。</li>
+      <li>机审多条命中时，先拒绝、再通过、其余人工，人工兜底。</li>
+      <li>有发奖节点时，下方流程必须有奖励审核。</li>
+      <li>用户路径只列本次实际经过的节点，并展示到终止位置。</li>
+      <li>金额在方案里按整数记录；列表和详情不把单位写进数字本身。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s6">
+    <h2 style="margin-top:0">6 差距与风险</h2>
+    <table>
+      <tr><th>事项</th><th>现状</th><th>对考核的影响</th><th>建议</th></tr>
+      <tr><td>需求文档落后于原型</td><td>12 月 2 日后的原型变更多数还没回写文档。</td><td>KR4.2 完成度 62，是本周期最大缺口。</td><td>下周期先按最新原型回写 12 篇文档，再开研发评审。</td></tr>
+      <tr><td>App 管理未交付</td><td>下发规则已定，页面和文档都没有。</td><td>KR2.2 完成度 72，版本闭环缺最后一公里。</td><td>单独出 App 管理需求，补下发、按 App 看版本、停用单个 App。</td></tr>
+      <tr><td>历史版本内容未留存</td><td>原型快照展示的是当前配置。</td><td>版本可追溯只做到记录层。</td><td>研发实现时按版本号保存完整内容。</td></tr>
+      <tr><td>部分页面组件未配完</td><td>7 个玩法组件主要是样式。</td><td>页面搭建还不能覆盖全部抽奖和签到玩法。</td><td>按真实要上的玩法补组件配置，其余继续隐藏或标未完成。</td></tr>
+      <tr><td>分支原则未完全收紧</td><td>普通节点一个出口仍可连多条线。</td><td>和「一次只走一条分支」还有张力。</td><td>复杂规则已经给出分流办法，再决定普通出口要不要改成一条线。</td></tr>
+      <tr><td>转化监控一期不做</td><td>方案里默认收起，并标明一期不实现。</td><td>运营看效果目前只到流水和发奖。</td><td>一期验收不纳入转化监控；二期再补。</td></tr>
+      <tr><td>执行引擎不在本期</td><td>原型负责配置和展示，不真正跑用户流程。</td><td>方案阶段可接受，上线前必须单独立项。</td><td>下周期把执行引擎、C 端渲染和因子计算列入研发 OKR。</td></tr>
+    </table>
+    <div class="note warn">还有一批产品细节留在各次迭代的待确认里，例如：系统触发何时圈选、人群包真实来源、每月 29–31 号怎么处理、邀请人头费优化版里跨期邀请时间怎么表达。这些不影响本周期主目标是否成立，但会影响研发估期。</div>
+  </section>
+
+  <section class="card" id="s7">
+    <h2 style="margin-top:0">7 下周期建议 OKR</h2>
+    <p>下一周期建议从「产品方案」转到「文档对齐 + 研发可开工 + 一期范围冻结」。下面是建议稿，供考核会确认。</p>
+    <table>
+      <tr><th>建议目标</th><th>建议关键结果</th><th>建议目标值</th></tr>
+      <tr>
+        <td>O1 需求文档与最新原型一致，研发可以按文档开工</td>
+        <td>KR1 回写 12 篇已有文档<br>KR2 补齐 App 管理需求文档<br>KR3 关闭或书面搁置全部待确认事项</td>
+        <td>文档与 2026-12-16 原型一致<br>App 管理可评审<br>待确认事项都有结论</td>
+      </tr>
+      <tr>
+        <td>O2 冻结一期范围，主路径可开发、可测试</td>
+        <td>KR1 列出一期必做玩法、节点、后台菜单<br>KR2 转化监控、未完成组件、每次发放等明确放到后期<br>KR3 给出执行引擎和 C 端渲染的接口边界</td>
+        <td>一期范围一页纸签字<br>后期项不进入一期排期<br>接口边界可评审</td>
+      </tr>
+      <tr>
+        <td>O3 版本、下发、活动引用在方案里可完整演示</td>
+        <td>KR1 做出 App 管理下发页<br>KR2 历史版本可按版本号打开完整快照<br>KR3 站点按 App 使用对应版本新建活动</td>
+        <td>从保存、下发到建活动可当场走通<br>旧活动不受新版本影响</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card" id="s8">
+    <h2 style="margin-top:0">8 自评结论</h2>
+    <p>本周期综合自评 <b>85 分</b>，评级 <b>符合预期</b>。</p>
+    <p>对照立项四段目标：能力沉淀、模板组装、站点基于模板运营，这三段已经在可点击原型里成立，并且用拆红包、人头费、邀请、排行等样例验证过。下发到运营后台这一段，站点侧已经能看到模板并建活动，中台侧的 App 管理页面还没有做完。</p>
+    <p>做得扎实的地方是架构收敛：取消规则层、模板和活动分工、画布表达完整流程、审核和用户路径能追查。拖后腿的地方是交付材料：原型已经走到第 55 步，文档主体还停在 12 月初，研发如果只拿文档，会对不上现在的方案。</p>
+    <p>因此本周期适合作为产品方案阶段的考核结论，还不适合作为「可以全面开工」的结论。先把文档和 App 管理补齐，再进入研发。</p>
+  </section>
+
+  <section class="card" id="s10">
+    <h2 style="margin-top:0">9 自我评价</h2>
+    <p>本周期我作为产品经理，负责活动引擎从立项、方案收敛到可评审交付。对照产品方案阶段的目标，我给自己的综合评价是 <b>符合预期</b>，自评 <b>85 分</b>。主链路已经成立，交付材料还没有跟上最新方案。</p>
+
+    <h3>9.1 总体评价</h3>
+    <p>立项时的目标是四段：沉淀活动能力、中台组装模板、下发到运营后台、运营基于模板建活动。这 49 天里，我把这四段收成「规则因子 → 活动模板 → 站点活动」一条可点击的链路，并用拆红包、人头费、邀请、排行等真实玩法验证过。站点侧已经能基于下发模板建活动、审核和追查。中台侧的 App 管理下发页还没有做完，所以「下发」这一段只完成了规则和结果展示。</p>
+    <p>我对本周期最满意的，是把方案从「玩法拼装」收到了更清楚的产品架构：取消规则层，模板定结构、活动定参数，版本和下发分开，已建活动不跟着模板变。这些判断让后续研发有了稳定边界。</p>
+
+    <h3>9.2 分项自评</h3>
+    <table>
+      <tr><th>评价维度</th><th class="num">自评</th><th>依据</th></tr>
+      <tr><td>目标达成</td><td class="num">85</td><td>四个 OKR 目标都有可核对的交付；下发页面和文档对齐没有收口。</td></tr>
+      <tr><td>业务理解</td><td class="num">90</td><td>方案能覆盖充值、投注、发奖、抽奖、邀请、排行、人头费、系统触发等真实场景。</td></tr>
+      <tr><td>方案设计</td><td class="num">88</td><td>两层架构、画布节点、审核兜底、用户路径、保存前检查都已经写成可执行规则。</td></tr>
+      <tr><td>推进落地</td><td class="num">86</td><td>可点击原型持续迭代到第 55 步，并发布成公开演示页；12 篇需求文档已交付。</td></tr>
+      <tr><td>文档沉淀</td><td class="num">68</td><td>12 月初的文档能支撑评审；12 月 2 日后的原型变更多数还没回写。</td></tr>
+      <tr><td>风险收口</td><td class="num">74</td><td>关键规则已经拍板；App 管理、历史版本留存、部分组件和待确认事项还开着。</td></tr>
+    </table>
+
+    <h3>9.3 本周期我做成的事</h3>
+    <ul>
+      <li>把活动建设从三层收到两层，明确技术做因子、中台搭模板、站点改参数。</li>
+      <li>把流程设计做成画布，补齐进入、规则、复杂规则、等待、发奖、审核、邀请、引导这些节点，并用样例模板验证。</li>
+      <li>把站点运营闭环做出来：模板库、建活动、奖励审核、用户明细、用户路径、监控、激活码、活动专场。</li>
+      <li>把版本、下发、活动引用的关系写成总述规则，并在原型列表里展示当前版本下发到了哪些 App。</li>
+      <li>交出 12 篇需求文档和可对外打开的原型，方案可以拿去评审。</li>
+    </ul>
+
+    <h3>9.4 不足与反思</h3>
+    <ul>
+      <li>我把主要精力放在把原型改对、改清楚，文档回写滞后了。结果是原型已经能演示最新规则，文档还停在 12 月初，研发如果只拿文档会对不上。</li>
+      <li>下发被明确放到 App 管理后，我没有及时补上这个模块的页面和需求文档，版本闭环缺了操作入口。</li>
+      <li>部分玩法组件、转化监控、普通节点多出口这些问题，我选择了先做主路径、后期再收。这个取舍保证了进度，也留下了一期范围还要再冻一次的工作。</li>
+      <li>待确认事项分散在各次迭代里，没有在阶段末收成一张总表并逐条关掉，会影响研发估期。</li>
+    </ul>
+    <div class="note">反思下来，方案阶段最容易出现的偏差，是「原型已经能讲清楚」被当成「交付已经完成」。下一周期我会把文档、范围和待确认事项当成和原型同等的交付物。</div>
+
+    <h3>9.5 下周期我准备怎么改</h3>
+    <ol>
+      <li>先按 2026-12-16 的原型回写 12 篇文档，并补上 App 管理需求，再开研发评审。</li>
+      <li>把待确认事项收成一张总表，能定的当场定，不能定的书面放到后期。</li>
+      <li>冻结一期范围：主路径、必做玩法、后台菜单写清楚；转化监控、未完成组件、每次发放明确不进一期。</li>
+      <li>版本闭环要能当场演示：保存升版本、App 管理下发、站点按 App 建活动、旧活动不受影响。</li>
+    </ol>
+    <p>如果考核会认可这个判断，我接受本周期按 85 分、符合预期来评价；也接受把文档沉淀和风险收口作为下一周期必须补上的两项。</p>
+  </section>
+
+  <section class="card" id="s9">
+    <h2 style="margin-top:0">10 口径与待确认</h2>
+    <ul>
+      <li>立项时没有书面 OKR，本页的 O 和 KR 是按立项原话和后续已确认目标回填的。</li>
+      <li>考核按产品方案阶段计算，研发上线、真实发奖、真实监控数据不计入完成度。</li>
+      <li>权重按「模板闭环最重、交付材料单独成项目标」来分配：O1 25%、O2 30%、O3 25%、O4 20%。</li>
+      <li>完成度是对照现有原型和文档的自评，不是上级评分。</li>
+      <li>自我评价按产品经理本人视角撰写，分项分数与综合 85 分同一口径，供考核会参考。</li>
+      <li>演示数据里的模板数、活动数、因子数、审核和流水条数，来自 2026-12-16 原型启动后的结果，用来说明方案覆盖面，不代表线上业务量。</li>
+      <li>因子类别在方案规范里包含用户行为，当前演示库里这一类是 0，总结里按实际数据写。</li>
+    </ul>
+    <p>如果考核会上要改权重、改完成标准，或把研发上线纳入本周期，综合分需要重算。</p>
+  </section>
+
+  <footer>
+    活动引擎项目总结 · OKR 考核稿 · 2026-12-22 · 材料来自立项原话、需求文档、原型和迭代记录。本页只用于内部评审。
+  </footer>
+</main>
+</div>
+</body>
+</html>
